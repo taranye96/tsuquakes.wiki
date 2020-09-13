@@ -51,5 +51,10 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ## How to Run Script:
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
--**init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
+1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
 > After this step, the _.mod_, _.fault_, _.rupt_, and _GF_list_ files need to be placed in certain folders.  If home is the name of the project folder, _.mod_ should be placed in /home/structure/.  _.fault_ should be placed in /home/data/model_info/.  _.rupt_ should be placed in /home/forward_models/.  The _GF_list_ station info file should be placed in /home/data/station_info/.
+
+2. **make_ruptures=1** generates the synthetic rupture scenarios. 
+> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/data/distances/ and paste them in your new project's /data/distances/ directory.  This would be done between steps 1 and 2.  
+-**make_GFs=1** creates the Green's functions.  
+> Once this step has been done once, you can set 
