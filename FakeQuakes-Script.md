@@ -40,9 +40,9 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 
 -**scaling_law** is the fault type of the event. Options are T, S, or N (thrust, strike-slip, normal). 
 ### Station Information
--**GF_list** is a file with the stations and their coordinates. 
+-**GF_list** is a file with the stations and their coordinates.  It is the .gflist from the external files.  If GNSS and SM stations are being used, there needs to be a separate .gfist for each.   
 
--**G_name** is 
+-**G_name** is ......
 
 -**N_realizations** is the number of rupture scenarios you want to generate. 
 
@@ -61,7 +61,8 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 -**mean_slip_name** is the path to the rupture .rupt file already created. 
 ## How to Run Script:
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
-> I generated low-frequency displacement waveforms for GNSS stations and high-frequency acceleration waveforms for strong motion (SM) stations.  Because of this, I had 2 sub-project folders initialized: one called 'disp' and one called 'sm'.  Once both folders are initialized, I did steps 2-5 in the disp folder and steps 3-7 in the sm folder. 
+
+**I generated low-frequency displacement waveforms for GNSS stations and high-frequency acceleration waveforms for strong motion (SM) stations.  Because of this, I had 2 sub-project folders initialized: one called 'disp' and one called 'sm'.  Once both folders were initialized, I did steps 2-5 in the disp folder and steps 3-7 in the sm folder. 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
 > After this step, the _.mod_, _.fault_, _.rupt_, and _GF_list_ files need to be placed in certain folders.  If home is the name of the project folder, _.mod_ should be placed in /home/structure/.  _.fault_ should be placed in /home/data/model_info/.  _.rupt_ should be placed in /home/forward_models/.  The _GF_list_ station info file should be placed in /home/data/station_info/.
@@ -76,8 +77,8 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 
 5. **make_waveforms=1** makes the low-frequency waveforms.  
 > If you are only generating low-frequency waveforms for a list of GNSS stations, for example, this would be the final step.  If you are also generating waveforms for sm stations, continue on to step 6, but FIRST do these things:
-> * copy everything from /home/output/ruptures/ from the low-frequency project folder to /home/output/ruptures/ of the high-frequency project folder
-> * copy everything from /home/structure/ from the low-frequency project folder to /home/structure/ of the high-frequency project folder  
+> * copy everything from /disp/output/ruptures/ to /sm/output/ruptures/ 
+> * copy everything from /disp/structure/ to /sm/structure/  
 > * copy over the ruptures.list from /disp/data/ to /sm/data/
 
 6. **make_hf_waveforms=1** makes the high-frequency waveforms. 
