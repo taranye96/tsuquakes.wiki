@@ -64,9 +64,9 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 
 5. **make_waveforms=1** makes the low-frequency waveforms.  
 > If you are only generating low-frequency waveforms for a list of GNSS stations, for example, this would be the final step.  If you are also generating waveforms for sm stations, continue on to step 6, but FIRST do these things:
-* copy everything from /home/output/ruptures/ from the low-frequency project folder to /home/output/ruptures/ of the high-frequency project folder
-* copy everything from /home/structure/ from the low-frequency project folder to /home/structure/ of the high-frequency project folder  
-* copy over the ruptures.list from /disp/data/ to /sm/data/
+> * copy everything from /home/output/ruptures/ from the low-frequency project folder to /home/output/ruptures/ of the high-frequency project folder
+> * copy everything from /home/structure/ from the low-frequency project folder to /home/structure/ of the high-frequency project folder  
+> * copy over the ruptures.list from /disp/data/ to /sm/data/
 
 6. **make_hf_waveforms=1** makes the high-frequency waveforms. 
 
