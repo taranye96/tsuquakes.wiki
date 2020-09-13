@@ -28,7 +28,7 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 -**UTM_zone** is the UTM time zone of the real event the synthetic are based off of. 
 
 -**scaling_law** is the fault type of the event. Options are T, S, or N (thrust, strike-slip, normal). 
-## Station Information
+### Station Information
 -**GF_list** is a file with the stations and their coordinates. 
 
 -**G_name** is 
@@ -36,13 +36,13 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 -**N_realizations** is the number of rupture scenarios you want to generate. 
 
 -**Target_Mw** is the target magnitude you want the synthetics rupture scenarios to have. 
-## Displacement and velocity waveform parameters
+### Displacement and velocity waveform parameters
 -**NFFT** and **dt** determine the length of the low-frequency waveforms.  NFFT x dt is the length of the waveform records in seconds.   My observed waveforms are about 8-8.5 minutes long, and I wanted my synthetics to match, so I set NFFT to 1024 and dt to 0.5.  However, most people generate shorter waveforms only a couple minutes long.
-## High frequency waveform parameters
+### High frequency waveform parameters
 -**hf_dt** is the sampling rate of the high-frequency waveforms and **duration** is the length of them.  We want this number to be close to the length of the low-frequency waveforms so that they can be combined easily.  
-## Match filter parameters
+### Match filter parameters
 -**fcorner** is the corner frequency.  It's best to set this to a number just under 1.
-## Rupture parameters
+### Rupture parameters
 -**time_epi** is the time the actual event ruptured in UTCDateTime formate.
 
 -**hypocenter** is the subfault in the finer .rupt file closest to USGS hypocenter of the actual event (lowest t_rupt in model)
