@@ -5,15 +5,12 @@ Here are the steps to filling out and running the **mentawai.fq.py** script:
 An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/avouac.mod
 
 **fault model (.fault)**
-
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.fault
 
 **rupture model (.rupt)**
-
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.rupt
 
 **station info file (.gflist)**
-
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/gps.gflist
 
 ## Parameters to Set:
