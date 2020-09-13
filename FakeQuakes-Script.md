@@ -6,8 +6,8 @@ velocity model (.mod)
 fault model (.fault)
 
 (.rupt)
-## Parameters to Set
-There are a lot of parameters, but not all of them need to be adjusted.  I am listing the ones that I had to change. 
+## Parameters to Set:
+There are a lot of parameters, but not all of them need to be adjusted.  I am listing the ones that I had to change.  They are listed in the order they appear in the script.  
 ### Globals
 -**home** is the path to the main directory where your FakeQuakes project folder will be initialized. There needs to be a '/' at the end of the path name.
 
