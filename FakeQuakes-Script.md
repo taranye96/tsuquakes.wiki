@@ -1,17 +1,20 @@
 Here are the steps to filling out and running the **mentawai.fq.py** script:
 
 ## External Files Needed:
-velocity model (.mod)
+**velocity model (.mod)**
 
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/avouac.mod
 
-fault model (.fault)
+**fault model (.fault)**
 
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.fault
 
-(.rupt)
+**(.rupt)**
 
 ** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.rupt
+
+**station info file (.gflist)**
+** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/gps.gflist
 
 ## Parameters to Set:
 There are a lot of parameters, but not all of them need to be adjusted.  I am listing the ones that I had to change.  They are listed in the order they appear in the script.  
