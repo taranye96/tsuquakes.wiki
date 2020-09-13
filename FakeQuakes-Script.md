@@ -59,3 +59,12 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 
 3. **make_GFs=1** creates the Green's functions.  
 > Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/GF/matrices/ and paste them in your new project's /GF/matrices/ directory.  This would need to be done between steps 1 and 3.  However, if any changes are made to the .fault or GF_list files, then **G_from_file** should be set equal to 0 again. 
+
+4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the slip on the fault evolved over time. 
+
+5. **make_waveforms=1** makes the low-frequency waveforms.  
+> If you are only generating low-frequency waveforms for a list of GNSS stations, for example, this would be the final step.    
+
+6. **make_hf_waveforms=1** makes the high-frequency waveforms. 
+
+7. **match_filter=1** combines the low-frequency and high-frequency waveforms to create the final waveforms.  
