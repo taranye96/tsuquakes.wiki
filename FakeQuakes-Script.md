@@ -1,9 +1,8 @@
 Here are the steps to filling out and running the **mentawai.fq.py** script:
 
 ## External Files Needed:
-**velocity model (.mod)**
-
-** An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/avouac.mod
+### velocity model (.mod)
+An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/avouac.mod
 
 **fault model (.fault)**
 
