@@ -55,6 +55,7 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 > After this step, the _.mod_, _.fault_, _.rupt_, and _GF_list_ files need to be placed in certain folders.  If home is the name of the project folder, _.mod_ should be placed in /home/structure/.  _.fault_ should be placed in /home/data/model_info/.  _.rupt_ should be placed in /home/forward_models/.  The _GF_list_ station info file should be placed in /home/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
-> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/data/distances/ and paste them in your new project's /data/distances/ directory.  This would be done between steps 1 and 2.  
--**make_GFs=1** creates the Green's functions.  
-> Once this step has been done once, you can set 
+> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/data/distances/ and paste them in your new project's /data/distances/ directory.  This would be done between steps 1 and 2.  However, if any changes are made to the .fault or GF_list files, then **load_distances** should be set equal to 0 again.   
+
+3. **make_GFs=1** creates the Green's functions.  
+> Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/GF/matrices/ and paste them in your new project's /GF/matrices/ directory.  This would need to be done between steps 1 and 3.  However, if any changes are made to the .fault or GF_list files, then **G_from_file** should be set equal to 0 again. 
