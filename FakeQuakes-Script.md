@@ -49,6 +49,8 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 
 -**mean_slip_name** is the path to the rupture .rupt file already created. 
 ## How to Run Script:
-Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't  run, and if equal to 1 they will run.
+Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
--**init** initializes the folder and subfolders that will be used for the rest of the steps.  
+-**init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
+> After this step, the .mod, .fault, .rupt, and GF_list files need to be placed in certain folders.  If home is the name of the project folder, .mod should be placed in /home/structure/.  .fault should be placed in /home/data/model_info/.  .rupt should be placed in /home/forward_models/.  The GF_list station info file should be placed in /home/data/station_info/.
+-**
