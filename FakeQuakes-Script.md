@@ -65,13 +65,13 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 **I generated low-frequency displacement waveforms for GNSS stations and high-frequency acceleration waveforms for strong motion (SM) stations.  Because of this, I had 2 sub-project folders initialized: one called 'disp' and one called 'sm'.  Once both folders were initialized, I did steps 2-5 in the disp folder and steps 3-7 in the sm folder. 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
-> After this step, the _.mod_, _.fault_, _.rupt_, and _GF_list_ files need to be placed in certain folders.  If home is the name of the project folder, _.mod_ should be placed in /home/structure/.  _.fault_ should be placed in /home/data/model_info/.  _.rupt_ should be placed in /home/forward_models/.  The _GF_list_ station info file should be placed in /home/data/station_info/.
+> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If home is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
-> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/data/distances/ and paste them in your new project's /data/distances/ directory.  This would be done between steps 1 and 2.  However, if any changes are made to the .fault or GF_list files, then **load_distances** should be set equal to 0 again.   
+> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **load_distances** should be set equal to 0 again.   
 
 3. **make_GFs=1** creates the Green's functions.  
-> Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, you need to copy all the files from /home/GF/matrices/ and paste them in your new project's /GF/matrices/ directory.  This would need to be done between steps 1 and 3.  However, if any changes are made to the .fault or GF_list files, then **G_from_file** should be set equal to 0 again. 
+> Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, all the files from /home/GF/matrices/ need to be copied and pasted into the new project's /GF/matrices/ folder.  This would need to be done between steps 1 and 3.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **G_from_file** should be set equal to 0 again. 
 
 4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the slip on the fault evolved over time. 
 
@@ -86,9 +86,9 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 7. **match_filter=1** combines the low-frequency and high-frequency waveforms to create the final waveforms.
 
 ## Varying Parameters:
-The parameters varied for this tsunami earthquake research were stress drop, rise time, and rupture velocity.  
+The parameters varied for this tsunami earthquake research are stress drop, rise time, and rupture velocity.  
 ### Stress Drop
-To vary stress drop, change the value for **stress_parameter** around line 89.  This value is in bars. 
+To vary stress drop, change the value for **stress_parameter** (~line 89).  This value is in bars. 
 ### Rise Time
-To vary rise time, multiply the 'dura' column of the generated .rupt files by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** does all of this should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
+To vary rise time, multiply the 'dura' column of the generated .rupt files by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** accomplishes all of this and should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
 ### Rupture Velocity    
