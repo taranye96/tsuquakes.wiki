@@ -1,6 +1,6 @@
 Welcome to the tsuquakes wiki!
 
-This set of scripts has been used in my tsunami earthquake research.  I am evaluating the rupture parameters of tsunami earthquakes for use in early tsunami warning (ETS).  Near-field geophysical data currently only exist for the 2010 M7.8 Mentawai tsunami earthquake, so I am generating synthetic data patterned after this event.  I am varying the rupture parameters _stress drop_, _rise time_, and _rupture_velocity_, to determine a mean and std deviation for these parameters that best reproduces a tsunami earthquake scenario.  The rupture parameters are evaluated by comparing various intensity measures (IMs) and spectra of the synthetic data to the observed.  
+This set of scripts has been used in my tsunami earthquake research.  I am evaluating the rupture parameters of tsunami earthquakes for use in early tsunami warning (ETS).  Near-field geophysical data currently only exist for the 2010 M7.8 Mentawai tsunami earthquake, so I am generating synthetic data patterned after this event.  I am varying the rupture parameters _stress drop_, _rise time_, and _rupture velocity_, to determine a mean and std deviation for these parameters that best reproduces a tsunami earthquake scenario.  The rupture parameters are evaluated by comparing various intensity measures (IMs) and spectra of the synthetic data to the observed.  
 
 # Code Workflow and Overview
 The main steps are:
