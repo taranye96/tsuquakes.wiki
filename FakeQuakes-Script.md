@@ -3,7 +3,7 @@ Here are the steps to filling out and running the **mentawai.fq.py** script:
 ## External Files Needed:
 **velocity model (.mod)**
 
- - This is a velocity profile model for the region where the synthetics scenarios are being generated. 
+ - This is a velocity profile model for the region where the synthetic scenarios are being generated. 
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/avouac.mod
 
 **fault model (.fault)**
@@ -65,7 +65,7 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 **I generated low-frequency displacement waveforms for GNSS stations and high-frequency acceleration waveforms for strong motion (SM) stations.  Because of this, I had 2 sub-project folders initialized: one called 'disp' and one called 'sm'.  Once both folders were initialized, I did steps 2-5 in the disp folder and steps 3-7 in the sm folder. 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
-> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If home is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
+> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If _home_ is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
 > Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **load_distances** should be set equal to 0 again.   
@@ -76,7 +76,7 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the slip on the fault evolved over time. 
 
 5. **make_waveforms=1** makes the low-frequency waveforms.  
-> If you are only generating low-frequency waveforms for a list of GNSS stations, for example, this would be the final step.  If you are also generating waveforms for sm stations, continue on to step 6, but FIRST do these things:
+> If you are only generating low-frequency waveforms, i.e. for displacement waveforms for GNSS stations only, this would be the final step.  If you are also generating waveforms for sm stations, continue on to step 6, but FIRST do these things:
 > * copy everything from /disp/output/ruptures/ to /sm/output/ruptures/ 
 > * copy everything from /disp/structure/ to /sm/structure/  
 > * copy over the ruptures.list from /disp/data/ to /sm/data/
