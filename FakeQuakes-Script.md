@@ -24,9 +24,9 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ### Run-time parameters
 -**ncpus** is the number of cpus used to run the code because it is parallelized. 
 
--**model_name** is the name of the velocity .mod file already created.
+-**model_name** is the name of the .mod file from the external files.
 
--**fault_name** is the name of the fault .fault file already created. 
+-**fault_name** is the name of the .fault file from the external files. 
 
 -**distances_name** is the name of the distance matrix that will be created while running the code.  I named mine the name of my event 'Mentawai'. 
 
