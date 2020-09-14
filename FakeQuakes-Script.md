@@ -11,7 +11,6 @@ Here are the steps to filling out and running the **mentawai.fq.py** script:
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.fault
 
 **rupture model (.rupt)**
- - 
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.rupt
 
 **station info file (.gflist)**
@@ -43,7 +42,7 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ### Station Information
 -**GF_list** is a file with the stations and their coordinates.  It is the .gflist from the external files.  If GNSS and SM stations are being used, there needs to be a separate .gfist for each.   
 
--**G_name** is ......
+-**G_name** is the basename for the GFs that will be created. 
 
 -**N_realizations** is the number of rupture scenarios you want to generate. 
 
@@ -57,7 +56,7 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ### Rupture parameters
 -**time_epi** is the time the actual event ruptured in UTCDateTime formate.
 
--**hypocenter** is the subfault in the finer .rupt file closest to USGS hypocenter of the actual event (lowest t_rupt in model)
+-**hypocenter** is the subfault in the finer .rupt file closest to USGS hypocenter of the actual event (lowest t_rupt in model).
 
 -**mean_slip_name** is the path to the rupture .rupt file already created. 
 ## How to Run Script:
