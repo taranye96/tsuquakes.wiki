@@ -86,9 +86,9 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 7. **match_filter=1** combines the low-frequency and high-frequency waveforms to create the final waveforms.
 
 ## Varying Parameters:
-The parameters varied for this tsunami earthquake research are stress drop, rise time, and rupture velocity.  
+The parameters varied for this tsunami earthquake research are _stress drop_, _rise time_, and _rupture velocity_.  
 ### Stress Drop
 To vary stress drop, change the value for **stress_parameter** (~line 89).  This value is in bars. 
 ### Rise Time
-To vary rise time, multiply the 'dura' column of the generated .rupt files by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** accomplishes all of this and should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
+To vary rise time, multiply the 'dura' column of the generated .rupt files (home/output/ruptues/) by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** accomplishes all of this and should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
 ### Rupture Velocity    
