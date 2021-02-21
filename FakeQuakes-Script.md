@@ -63,29 +63,31 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
 **I generated low-frequency displacement waveforms for GNSS stations and broadband acceleration waveforms for seismic stations.  Because of this, I initialized 2 sub-project folders in my home directory: one called 'disp' and one called 'acc'.  
-<br>If you're only generating displacement waveforms, run steps 2-5 in the disp folder.
-<br>If you're generating acceleration waveforms, run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder.  The broadband waveforms are a combination of the low-frequency and high-frequency waveforms that are generated.  
+
+**If you're only generating displacement waveforms, the .gflist file should contain the GNSS stations.  Run steps 2-5 in the disp folder.
+
+**If you're generating acceleration waveforms, the .gflist file should contain the seismic stations.  Run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder.  The broadband waveforms are a combination of the low-frequency and high-frequency waveforms that are generated.  
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
-> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If _home_ is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
+> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  The _.mod_ file should be placed in /home/project_name/structure/.  The _.fault_ file should be placed in /home/project_name/data/model_info/.  The _.rupt_ should be placed in /home/project_name/forward_models/.  The _.gflist_ file should be placed in /home/project_name/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
-> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **load_distances** should be set equal to 0 again.   
+> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **load_distances** should be set equal to 0 again.   
 
 3. **make_GFs=1** creates the Green's functions.  
-> Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, all the files from /home/GF/matrices/ need to be copied and pasted into the new project's /GF/matrices/ folder.  This would need to be done between steps 1 and 3.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **G_from_file** should be set equal to 0 again. 
+> Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/GF/matrices/ need to be copied and pasted into the new project's /GF/matrices/ folder.  This would need to be done between steps 1 and 3.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **G_from_file** should be set equal to 0 again. 
 
 4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the slip on the fault evolved over time. 
 
-5. **make_waveforms=1** makes the low-frequency waveforms.  
-> If you are only generating low-frequency waveforms, i.e. for displacement waveforms for GNSS stations only, this would be the final step.  If you are also generating waveforms for sm stations, continue on to step 6, but FIRST do these things:
-> * copy everything from /disp/output/ruptures/ to /sm/output/ruptures/ 
-> * copy everything from /disp/structure/ to /sm/structure/  
-> * copy over the ruptures.list from /disp/data/ to /sm/data/
+5. **make_waveforms=1** makes the low-frequency displacement waveforms.  
+> If you are only generating displacement waveforms, i.e. for GNSS stations only, this would be the final step.  If you are also generating waveforms for seismic stations, continue on to step 6, but FIRST do these things:
+> * copy everything from /disp/output/ruptures/ to /acc/output/ruptures/ 
+> * copy everything from /disp/structure/ to /acc/structure/  
+> * copy over the ruptures.list from /disp/data/ to /acc/data/
 
 6. **make_hf_waveforms=1** makes the high-frequency waveforms. 
 
-7. **match_filter=1** combines the low-frequency and high-frequency waveforms to create the final waveforms.
+7. **match_filter=1** combines the low-frequency and high-frequency waveforms to create the final broadband waveforms.
 
 ## Varying Parameters:
 The parameters varied for this tsunami earthquake research are _stress drop_, _rise time_, and _rupture velocity_.  
