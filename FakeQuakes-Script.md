@@ -62,7 +62,9 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ## How to Run Script:
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
-**I generated low-frequency displacement waveforms for GNSS stations and high-frequency acceleration waveforms for strong motion (SM) stations.  Because of this, I had 2 sub-project folders initialized: one called 'disp' and one called 'sm'.  Once both folders were initialized, I did steps 2-5 in the disp folder and steps 3-7 in the sm folder. 
+**I generated low-frequency displacement waveforms for GNSS stations and broadband acceleration waveforms for seismic stations.  Because of this, I initialized 2 sub-project folders in my home directory: one called 'disp' and one called 'acc'.  
+If you're only generating displacement waveforms, run steps 2-5 in the disp folder.
+If you're generating acceleration waveforms, run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder. 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
 > After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If _home_ is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
