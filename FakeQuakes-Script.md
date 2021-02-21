@@ -52,7 +52,7 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ### High frequency waveform parameters
 -**hf_dt** is the sampling rate of the high-frequency waveforms and **duration** is the length of them.  We want this number to be close to the length of the low-frequency waveforms so that they can be combined easily.  
 ### Match filter parameters
--**fcorner** is the corner frequency.  It's best to set this to a number just under 1.
+-**fcorner** is the corner frequency for filtering.  This number needs to be between 0 and 1.
 ### Rupture parameters
 -**time_epi** is the time the actual event ruptured in UTCDateTime formate.
 
