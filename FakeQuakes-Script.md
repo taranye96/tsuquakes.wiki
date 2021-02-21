@@ -63,8 +63,8 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
 **I generated low-frequency displacement waveforms for GNSS stations and broadband acceleration waveforms for seismic stations.  Because of this, I initialized 2 sub-project folders in my home directory: one called 'disp' and one called 'acc'.  
-If you're only generating displacement waveforms, run steps 2-5 in the disp folder.
-If you're generating acceleration waveforms, run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder. 
+<br>If you're only generating displacement waveforms, run steps 2-5 in the disp folder.
+<br>If you're generating acceleration waveforms, run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder. 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
 > After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  If _home_ is the name of the project folder, the _.mod_ file should be placed in /home/structure/.  The _.fault_ file should be placed in /home/data/model_info/.  The _.rupt_ should be placed in /home/forward_models/.  The _.gflist_ file should be placed in /home/data/station_info/.
@@ -92,5 +92,5 @@ The parameters varied for this tsunami earthquake research are _stress drop_, _r
 ### Stress Drop
 To vary stress drop, change the value for **stress_parameter** (~line 89).  This value is in bars. 
 ### Rise Time
-To vary rise time, multiply the 'dura' column of the generated .rupt files (found in /home/output/ruptues/) by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** accomplishes all of this and should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
+To vary rise time, multiply the 'dura' column of the generated .rupt files (found in /home/output/ruptures/) by some factor.  _i.e. If you want to double rise time, multiply that column by 2._  The script **risetime.py** accomplishes all of this and should be run between steps 2 and 3.  After running this script continue on with the steps as normal. 
 ### Rupture Velocity    
