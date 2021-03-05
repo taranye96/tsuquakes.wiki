@@ -53,7 +53,7 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
   - dt can be any sampling interval that gives a sampling rate of a couple Hz (samprate = 1/dt).  I recommend using a dt of 0.25 or 0.5. 
   - NFFT should be in powers of 2 
 ### High frequency waveform parameters
--**hf_dt** is the sampling rate of the high-frequency waveforms and **duration** is the length of them.  We want this number to be close to the length of the low-frequency waveforms so that they can be combined easily.  
+-**hf_dt** is the sampling rate of the high-frequency waveforms and **duration** is the length of the record in seconds.  We want this number to be close to the length of the low-frequency waveforms so that they can be combined easily.  
 ### Match filter parameters
 -**fcorner** is the corner frequency for filtering.  This number needs to be between 0 and 1.
 ### Rupture parameters
