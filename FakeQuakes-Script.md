@@ -11,7 +11,7 @@ Here are the steps to filling out and running the **mentawai.fq.py** script:
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.fault
 
 **rupture model (.rupt)**
- - This is a mean slip model.  You only need this file if you want the synthetic slip models to resemble the overall slip pattern of the mean model.    
+ - This is a mean slip model.  You only need this file if you want the synthetic slip models to resemble the overall slip pattern of the mean model.     
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.rupt
 
 **station info file (.gflist)**
@@ -57,11 +57,11 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 ### Match filter parameters
 -**fcorner** is the corner frequency for filtering.  This number needs to be between 0 and 1.
 ### Rupture parameters
--**time_epi** is the time the actual event ruptured in UTCDateTime formate.
+-**time_epi** is the origin time you want for the rupture in UTCDateTime formate.
 
--**hypocenter** is the subfault in the finer .rupt file closest to USGS hypocenter of the actual event (lowest t_rupt in model).
+-**hypocenter** is the coordinates of the subfault where you want the hypocenter to be.  If you don't want to specify a hypocenter, set to __None__.
 
--**mean_slip_name** is the path to the rupture .rupt file already created. 
+-**mean_slip_name** is the path to the mean slip model (.rupt file) if you are using one.  If you want to generate random slip patterns, set to __None__.  
 ## How to Run Script:
 Near the top of the script, under "What do you want to do??" is a list of steps in the order they should be run.  If equal to 0, they won't run, and if equal to 1 they will run.
 
