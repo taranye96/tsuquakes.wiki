@@ -11,6 +11,7 @@ Here are the steps to filling out and running the **mentawai.fq.py** script:
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.fault
 
 **rupture model (.rupt)**
+ - This is a mean slip model.  You only need this file if you want the synthetic slip models to resemble the overall slip pattern of the mean model.    
  - An example of this file is found here: https://github.com/dmelgarm/MudPy/blob/master/examples/forward_modeling/nepal.rupt
 
 **station info file (.gflist)**
