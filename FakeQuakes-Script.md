@@ -73,7 +73,10 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
 > After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  
-The _.mod_ file should be placed in /home/project_name/structure/.  The _.fault_ file should be placed in /home/project_name/data/model_info/.  The _.rupt_ should be placed in /home/project_name/forward_models/.  The _.gflist_ file should be placed in /home/project_name/data/station_info/.
+The _.mod_ file should be placed in /home/project_name/structure/. 
+The _.fault_ file should be placed in /home/project_name/data/model_info/. 
+The _.rupt_ should be placed in /home/project_name/forward_models/. 
+The _.gflist_ file should be placed in /home/project_name/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
 > Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ file, then **load_distances** should be set equal to 0 again.   
@@ -81,13 +84,15 @@ The _.mod_ file should be placed in /home/project_name/structure/.  The _.fault_
 3. **make_GFs=1** creates the Green's functions.  
 > Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/GF/matrices/ need to be copied and pasted into the new project's /GF/matrices/ folder.  This would need to be done between steps 1 and 3.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **G_from_file** should be set equal to 0 again. 
 
-4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the slip on the fault evolved over time. 
+4. **make_synthetics=1** combines the instantaneous GFs with a slip-rate function so that we get how the displacement evolved over time. 
 
 5. **make_waveforms=1** makes the low-frequency displacement waveforms.  
 > If you are only generating displacement waveforms, i.e. for GNSS stations only, this would be the final step.  If you are also generating waveforms for seismic stations, continue on to step 6, but FIRST do these things:
 > * copy everything from /disp/output/ruptures/ to /acc/output/ruptures/ 
 > * copy everything from /disp/structure/ to /acc/structure/  
 > * copy over the ruptures.list from /disp/data/ to /acc/data/
+
+This is to make sure you are using the same rupture scenarios to generate data for both the GNSS and seismic stations. 
 
 6. **make_hf_waveforms=1** makes the high-frequency waveforms. 
 
