@@ -72,10 +72,11 @@ Near the top of the script, under "What do you want to do??" is a list of steps 
 **If you're generating acceleration waveforms, the .gflist file should contain the seismic stations.  Run steps 2-5 in the disp folder first and then run steps 3-7 in the acc folder.  The broadband waveforms are a combination of the low-frequency and high-frequency waveforms that are generated.  
 
 1. **init=1** initializes the folder and subfolders that will be used for the rest of the steps.  
-> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  The _.mod_ file should be placed in /home/project_name/structure/.  The _.fault_ file should be placed in /home/project_name/data/model_info/.  The _.rupt_ should be placed in /home/project_name/forward_models/.  The _.gflist_ file should be placed in /home/project_name/data/station_info/.
+> After this step, the _.mod_, _.fault_, _.rupt_, and _.gflist_ files need to be placed in certain folders.  
+The _.mod_ file should be placed in /home/project_name/structure/.  The _.fault_ file should be placed in /home/project_name/data/model_info/.  The _.rupt_ should be placed in /home/project_name/forward_models/.  The _.gflist_ file should be placed in /home/project_name/data/station_info/.
 
 2. **make_ruptures=1** generates the synthetic rupture scenarios. 
-> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **load_distances** should be set equal to 0 again.   
+> Once this step has been run once, you can set **load_distances=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/data/distances/ need to be copied and pasted into the new project's /data/distances/ folder.  This would be done between steps 1 and 2.  However, if any changes are made to the _.fault_ file, then **load_distances** should be set equal to 0 again.   
 
 3. **make_GFs=1** creates the Green's functions.  
 > Once this step has been run once, you can set **G_from_file=1** for when you run this step again in the future.  To do this, all the files from /home/project_name/GF/matrices/ need to be copied and pasted into the new project's /GF/matrices/ folder.  This would need to be done between steps 1 and 3.  However, if any changes are made to the _.fault_ or _.gflist_ files, then **G_from_file** should be set equal to 0 again. 
