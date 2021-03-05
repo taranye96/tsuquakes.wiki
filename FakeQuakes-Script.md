@@ -49,7 +49,8 @@ There are a lot of parameters, but not all of them need to be adjusted.  I am li
 
 -**Target_Mw** is the target magnitude you want the synthetics rupture scenarios to have. 
 ### Displacement and velocity waveform parameters
--**NFFT** and **dt** determine the length of the low-frequency waveforms.  NFFT x dt is the length of the waveform records in seconds.   My observed waveforms are about 8-8.5 minutes long, and I wanted my synthetics to match, so I set NFFT to 1024 and dt to 0.5.  However, most people generate shorter waveforms only a couple minutes long.
+-**NFFT** and **dt** determine the length of the low-frequency waveforms.  NFFT is the number of pts in the record, dt is the sampling interval, and NFFT x dt is the length of the waveform records in seconds.
+  - fdfd
 ### High frequency waveform parameters
 -**hf_dt** is the sampling rate of the high-frequency waveforms and **duration** is the length of them.  We want this number to be close to the length of the low-frequency waveforms so that they can be combined easily.  
 ### Match filter parameters
