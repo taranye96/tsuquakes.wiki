@@ -1,4 +1,4 @@
-Here are the steps to filling out and running the **mentawai.fq.py** script:
+Here are the steps to filling out and running the parameter file (**mentawai.fq.py**):
 
 ## External Files Needed:
 **velocity model (.mod)**
